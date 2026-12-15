@@ -1,0 +1,35 @@
+name: Feature request or new script idea
+description: Suggest an improvement, or a new script for the collection
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is this?
+      options:
+        - A change to an existing script
+        - A new script
+        - Portability (another OS or shell)
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation first. The solution can come after.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: For a new script, a sketch of the command line is enough.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: I am willing to send a pull request (see CONTRIBUTING.md)

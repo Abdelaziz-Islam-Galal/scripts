@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work the way the README or --help says it should
+labels: [bug]
+body:
+  - type: dropdown
+    id: script
+    attributes:
+      label: Which script?
+      options:
+        - noise
+        - playsound (psound)
+        - aliases.sh
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      description: Copy it exactly, including any options and paths.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include any error text.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Your environment
+      description: |
+        Your distro, the output of `bash --version`, and the version of the tool involved
+        (`mpv --version` for playsound, `ffplay -version` for noise).
+      render: text
+    validations:
+      required: true

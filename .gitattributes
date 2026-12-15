@@ -1,0 +1,6 @@
+# Shell scripts must keep LF line endings, even in a checkout on Windows (WSL).
+# A CRLF shebang line ("#!/usr/bin/env bash\r") stops the script from running.
+* text=auto
+*.sh text eol=lf
+*.bash text eol=lf
+*.bats text eol=lf
