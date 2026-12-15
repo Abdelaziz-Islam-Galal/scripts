@@ -18,7 +18,7 @@ A Bash script that plays generated noise (white, pink, brown and others) through
 
 ## Usage
 
-according to `aliases.sh`:
+`aliases.sh` defines the `noise` command. You can also run `noise/noise.sh` directly.
 ```
 noise [options]
 ```
@@ -66,9 +66,9 @@ Press `Ctrl+C` to stop.
 
 After each run the script saves your amplitude, duration, colour, density, fade and mono or stereo choice, and uses them as the defaults next time. Options you give always win over saved values.
 
-Running `noise.sh` with no options in a terminal asks for each setting and shows the saved value as the default. Add `-u` (or `--use-saved`) to skip the questions and play with the saved settings straight away. If nothing has been saved yet, it uses the built-in defaults and says so. Because options override saved values, `-u -c white` plays the saved settings with white noise, and that change is saved too. The seed is never saved, so noise is random unless you ask otherwise. The seed used is printed at the start, so you can reuse a sound you liked with `-s`.
+Running `noise` with no options in a terminal asks for each setting and shows the saved value as the default. Add `-u` (or `--use-saved`) to skip the questions and play with the saved settings straight away. If nothing has been saved yet, it uses the built-in defaults and says so. Because options override saved values, `-u -c white` plays the saved settings with white noise, and that change is saved too. The seed is never saved, so noise is random unless you ask otherwise. The seed used is printed at the start, so you can reuse a sound you liked with `-s`.
 
-Settings are saved in `~/.local/state/noise/settings`. To use another folder, set `NOISE_STATE_DIR`. A damaged or invalid settings file is ignored.
+Settings are saved in `~/.local/state/noise/settings`, or in `$XDG_STATE_HOME/noise/settings` if you have set `XDG_STATE_HOME`. To use another folder, set `NOISE_STATE_DIR`. A damaged or invalid settings file is ignored.
 
 ## How it works
 

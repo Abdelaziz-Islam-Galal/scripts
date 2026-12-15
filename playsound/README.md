@@ -21,9 +21,9 @@ Supported extensions when scanning folders (any letter case): `mp3`, `flac`, `wa
 
 ## Usage
 
-based on the aliases.sh:
+`aliases.sh` defines the `psound` command. You can also run `playsound/playsound.sh` directly.
 ```
-psound [-r|--recurse] [-h|--help] [file_or_folder]
+psound [-r|--recurse] [-l|--loop] [-h|--help] [file_or_folder]
 ```
 
 | Option            | Meaning                                                                                             |
@@ -37,17 +37,16 @@ Options go before the path. Short options can be combined, so `-rl` means `-r -l
 
 ### Examples
 
-| Command                         | Result                                                                  |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| `playsound.sh ~/Music/song.mp3` | Plays `song.mp3` from the beginning, then the files after it in `Music` |
-| `playsound.sh ~/Music`          | Plays the files directly in `Music`, resuming its saved position        |
-| `playsound.sh -r ~/Music`       | Same, including subfolders                                              |
-| `playsound.sh -r`               | Plays the current folder and its subfolders                             |
-| `playsound.sh -l song.mp3`      | Repeats `song.mp3` until you press `>` or quit                          |
-| `playsound.sh -rl ~/Music`      | Includes subfolders and repeats each track until you skip it            |
-| `playsound.sh`                  | Resumes whatever you played last                                        |
-| `playsound.sh -l song.mp3`      | Repeats `song.mp3`                                                      |
-| `playsound.sh -l`               | Resumes the last track and repeats it                                   |
+| Command                    | Result                                                                  |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `psound ~/Music/song.mp3`  | Plays `song.mp3` from the beginning, then the files after it in `Music` |
+| `psound ~/Music`           | Plays the files directly in `Music`, resuming its saved position        |
+| `psound -r ~/Music`        | Same, including subfolders                                              |
+| `psound -r`                | Plays the current folder and its subfolders                             |
+| `psound -l song.mp3`       | Repeats `song.mp3` until you press `>` or quit                          |
+| `psound -rl ~/Music`       | Includes subfolders and repeats each track until you skip it            |
+| `psound`                   | Resumes whatever you played last                                        |
+| `psound -l`                | Resumes the last track and repeats it                                   |
 
 ### Keys while playing
 
@@ -74,10 +73,10 @@ When the last track finishes, the saved position goes back to the start of the f
 
 ## Saved state
 
-State files are stored in `~/scripts/playsound`. To use another folder, set `PLAYSOUND_STATE_DIR`:
+State files are stored in `~/.local/state/playsound`, or in `$XDG_STATE_HOME/playsound` if you have set `XDG_STATE_HOME`. To use another folder, set `PLAYSOUND_STATE_DIR`:
 
 ```bash
-PLAYSOUND_STATE_DIR=~/.local/state/playsound playsound.sh ~/Music
+PLAYSOUND_STATE_DIR=~/.cache/psound psound ~/Music
 ```
 
 | File                       | Contents                                                                                         |

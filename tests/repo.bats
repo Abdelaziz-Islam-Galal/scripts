@@ -41,11 +41,13 @@ script_dirs() {
     done
 }
 
-@test "each script is listed in CURRENT_SCRIPTS.md" {
-    local d
+@test "each script is listed in README.md and CURRENT_SCRIPTS.md" {
+    local d f
     for d in $(script_dirs); do
-        grep -q "(\./$d/README.md)" "$REPO_ROOT/CURRENT_SCRIPTS.md" \
-            || { echo "CURRENT_SCRIPTS.md does not link ./$d/README.md" >&2; return 1; }
+        for f in README.md CURRENT_SCRIPTS.md; do
+            grep -q "(\./$d/README.md)" "$REPO_ROOT/$f" \
+                || { echo "$f does not link ./$d/README.md" >&2; return 1; }
+        done
     done
 }
 
