@@ -7,6 +7,11 @@ A personal collection of shell utilities, shortcuts, and periodic quality-of-lif
 > [!Warning] IMPORTANT NOTE
 > My device currently runs on Fedora Linux - up to date - so this is where the scripts are practically tested. Most of them should work on any Linux distro or macOS; just remember to consider this note when problems arise on you local device. 
 
+> [!CAUTION] TAKE CARE
+> as you will see, if you follow the steps below, you will be adding a folder to your `$PATH` and sourcing a file in your shell configuration. Hence, all the scripts in this repository will be available to you as commands in your terminal with the alias naming used in this repository. Please make sure you understand the implications of this before proceeding.
+> If you are unsure, please ask for help or guidance before proceeding.
+> If there is an alias that will clash with an existing command, you can always change the alias name in `aliases.sh` to something else that is more suitable for you. You can even comment any comamnd you don't want to use in `aliases.sh` and it will not be available to you as a command in your terminal.
+
 ## 📂 Structure
 
 ```text
