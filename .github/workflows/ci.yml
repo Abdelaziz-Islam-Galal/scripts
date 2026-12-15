@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install test tools
+        # bats runs the tests; zsh and ffmpeg (for ffplay) let the zsh and
+        # real-ffplay tests run instead of being skipped. shellcheck is
+        # already on the runner image.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bats zsh ffmpeg
+
+      - name: ShellCheck
+        run: shellcheck -x aliases.sh noise/noise.sh playsound/playsound.sh tests/test_helper.bash
+
+      - name: Tests
+        run: bats --print-output-on-failure tests/
