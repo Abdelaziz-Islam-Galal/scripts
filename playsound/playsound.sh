@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
+# playsound - play a folder of audio files in order with mpv, remembering where you stopped
 
 set -uo pipefail
 
-# Same default location as before, so existing saved positions keep working
-STATE_DIR="${PLAYSOUND_STATE_DIR:-$HOME/scripts/playsound}"
+if (( BASH_VERSINFO[0] < 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] < 4) )); then
+    echo "Error: bash 4.4 or newer is required (this is bash ${BASH_VERSION})." >&2
+    exit 1
+fi
+
+# Saved positions live outside the repository:
+# $PLAYSOUND_STATE_DIR, else $XDG_STATE_HOME/playsound, else ~/.local/state/playsound
+STATE_DIR="${PLAYSOUND_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/playsound}"
 LAST_STATE_FILE="$STATE_DIR/.playsound_state"
 AUDIO_REGEX='.*\.(mp3|flac|wav|ogg|opus|m4a|aac|wma)$'
 
@@ -107,7 +114,7 @@ START_POS=0
 
 # 1. Work out what to play (SOURCE is a file or a folder)
 if [[ $# -eq 1 ]]; then
-    SOURCE=$(realpath -e -- "$1") || die "'$1' not found."
+    SOURCE=$(realpath -e -- "$1" 2>/dev/null) || die "'$1' not found."
 elif [[ $recursive -eq 1 ]]; then
     SOURCE=$(pwd -P)
 else

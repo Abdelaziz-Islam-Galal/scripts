@@ -3,14 +3,21 @@
 
 set -uo pipefail
 
+if (( BASH_VERSINFO[0] < 4 )); then
+    echo "Error: bash 4 or newer is required (this is bash ${BASH_VERSION})." >&2
+    exit 1
+fi
+
 # Built-in defaults (the help text uses these too)
 DEF_AMPLITUDE=0.2
 DEF_COLOR=brown
 DEF_DENSITY=0.05
 DEF_FADE=3
 
-SETTINGS_DIR="${NOISE_STATE_DIR:-$HOME/scripts/noise}"
-SETTINGS_FILE="$SETTINGS_DIR/.noise_settings"
+# Remembered settings live outside the repository:
+# $NOISE_STATE_DIR, else $XDG_STATE_HOME/noise, else ~/.local/state/noise
+SETTINGS_DIR="${NOISE_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/noise}"
+SETTINGS_FILE="$SETTINGS_DIR/settings"
 
 AMPLITUDE=$DEF_AMPLITUDE
 COLOR=$DEF_COLOR
