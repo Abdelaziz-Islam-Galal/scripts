@@ -14,7 +14,7 @@ die() {
 
 show_help() {
     cat <<EOF
-Usage: $(basename "$0") [-r|--recurse] [-h|--help] [file_or_folder]
+Usage: $(basename "$0") [-r|--recurse] [-l|--loop] [-h|--help] [file_or_folder]
 
 Play a folder of audio files in order with mpv. Given a file, start there
 and continue through the rest of its folder.
@@ -22,7 +22,10 @@ The position is saved while playing, so you can stop and resume later.
 
 Options:
   -r, --recurse    Include subdirectories (uses the current directory if no path is given).
+  -l, --loop       Repeat the current file until you quit.
   -h, --help       Show this help and exit.
+
+Short options can be combined, e.g. -rl.
 
 With no arguments, resumes whatever you played last (file or folder).
 
@@ -70,12 +73,25 @@ load_position() {
 }
 
 recursive=0
+loop=no
 while [[ $# -gt 0 ]]; do
     case $1 in
-        -r | --recurse) recursive=1 ;;
-        -h | --help) show_help; exit 0 ;;
+        --recurse) recursive=1 ;;
+        --loop) loop=inf ;;
+        --help) show_help; exit 0 ;;
         --) shift; break ;;
-        -?*) echo "Invalid option: $1" >&2; show_help >&2; exit 1 ;;
+        --*) echo "Invalid option: $1" >&2; show_help >&2; exit 1 ;;
+        -?*)
+            # Short options can be combined, e.g. -rl
+            for ((i = 1; i < ${#1}; i++)); do
+                case ${1:i:1} in
+                    r) recursive=1 ;;
+                    l) loop=inf ;;
+                    h) show_help; exit 0 ;;
+                    *) echo "Invalid option: -${1:i:1}" >&2; show_help >&2; exit 1 ;;
+                esac
+            done
+            ;;
         *) break ;;
     esac
     shift
@@ -201,6 +217,6 @@ export PS_LAST="$LAST_STATE_FILE" PS_FOLDER="$FOLDER_STATE_FILE" \
     PS_SOURCE="$SOURCE" PS_RECURSIVE="$recursive" PS_START="$START_POS" \
     PS_SCRIPT="$LUA_SCRIPT"
 # shellcheck disable=SC2016  # ${...} is expanded by mpv, not the shell
-exec mpv --msg-level=cplayer=warn --no-video --no-resume-playback --script="$LUA_SCRIPT" \
+exec mpv --msg-level=cplayer=warn --no-video --no-resume-playback --loop-file="$loop" --script="$LUA_SCRIPT" \
     --term-playing-msg='[${playlist-pos-1}/${playlist-count}] Playing: ${path}' \
     --playlist-start="$START_INDEX" -- "${QUEUE[@]}"

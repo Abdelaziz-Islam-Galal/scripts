@@ -21,19 +21,33 @@ Supported extensions when scanning folders (any letter case): `mp3`, `flac`, `wa
 
 ## Usage
 
-based on the aliases.sh
-
+based on the aliases.sh:
 ```
 psound [-r|--recurse] [-h|--help] [file_or_folder]
 ```
 
-| Option            | Meaning                                                   |
-| ----------------- | --------------------------------------------------------- |
-| `-r`, `--recurse` | Include subfolders. With no path, use the current folder. |
-| `-h`, `--help`    | Show the help text.                                       |
-| `--`              | End of options, for names that start with a dash.         |
+| Option            | Meaning                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `-r`, `--recurse` | Include subfolders. With no path, use the current folder.                                           |
+| `-l`, `--loop`    | Repeat the current file until you quit. `<` and `>` still change tracks, and the new track repeats. |
+| `-h`, `--help`    | Show the help text.                                                                                 |
+| `--`              | End of options, for names that start with a dash.                                                   |
 
-Options go before the path, and short options cannot be combined (`-rh` is rejected).
+Options go before the path. Short options can be combined, so `-rl` means `-r -l`.
+
+### Examples
+
+| Command                         | Result                                                                  |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `playsound.sh ~/Music/song.mp3` | Plays `song.mp3` from the beginning, then the files after it in `Music` |
+| `playsound.sh ~/Music`          | Plays the files directly in `Music`, resuming its saved position        |
+| `playsound.sh -r ~/Music`       | Same, including subfolders                                              |
+| `playsound.sh -r`               | Plays the current folder and its subfolders                             |
+| `playsound.sh -l song.mp3`      | Repeats `song.mp3` until you press `>` or quit                          |
+| `playsound.sh -rl ~/Music`      | Includes subfolders and repeats each track until you skip it            |
+| `playsound.sh`                  | Resumes whatever you played last                                        |
+| `playsound.sh -l song.mp3`      | Repeats `song.mp3`                                                      |
+| `playsound.sh -l`               | Resumes the last track and repeats it                                   |
 
 ### Keys while playing
 
